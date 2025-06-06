@@ -1,0 +1,40 @@
+{
+  "name": "electron-chronicle",
+  "version": "1.0.0",
+  "description": "electron chronicle todo app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dist": "electron-builder"
+  },
+  "author": "hirotaka",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^36.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "hirotaka",
+        "repo": "electron-chronicle"
+      }
+    ],
+    "appId": "electron-chronicle-1.0.0",
+    "win": {
+      "target": "nsis"
+    },
+    "extraResources": [
+      {
+        "from": "./db",
+        "to": "./db"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2",
+    "sqlite3": "^5.1.7"
+  }
+}
